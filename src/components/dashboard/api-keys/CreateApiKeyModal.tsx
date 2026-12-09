@@ -19,7 +19,8 @@ export default function CreateApiKeyModal({ open, onClose }: Props) {
   const [copied, setCopied] = useState(false);
 
   const { data: profile, isLoading, isError } = useProfile();
-  const environment = profile?.mode === "live" ? "live" : "test";
+  // Live is the default; only an explicit "test" session shows test mode.
+  const environment = profile?.mode === "test" ? "test" : "live";
 
   useEffect(() => {
     if (!open) return;
