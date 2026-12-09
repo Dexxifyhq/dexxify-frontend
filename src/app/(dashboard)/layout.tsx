@@ -35,7 +35,8 @@ export default function DashboardLayout({
   const { data: profile, isLoading, isError } = useProfile();
   const { user } = useProfileDisplay();
 
-  const environment = profile?.mode === "live" ? "live" : "test";
+  // Live is the default; only an explicit "test" session shows test mode.
+  const environment = profile?.mode === "test" ? "test" : "live";
 
   useEffect(() => {
     if (isError) router.replace("/login");
