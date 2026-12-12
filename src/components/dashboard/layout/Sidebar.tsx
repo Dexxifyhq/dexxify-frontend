@@ -36,7 +36,11 @@ import {
   useSelectBusiness,
 } from "@/lib/hooks/businesses/useBusinesses";
 import type { Environment } from "@/lib/types/common";
-import { useSwitchMode } from "@/lib/hooks/auth/useProfile";
+import {
+  forgetModeChoice,
+  rememberModeChoice,
+  useSwitchMode,
+} from "@/lib/hooks/auth/useProfile";
 import { useAuth } from "@/lib/context/AuthContext";
 import {
   hasPermission,
@@ -251,12 +255,14 @@ export default function Sidebar({
 
   function handleEnvToggle() {
     const next: Environment = isLive ? "test" : "live";
+    rememberModeChoice(); // keeps the dashboard from switching back to live
     switchMode.mutate(next);
   }
 
   async function handleLogout() {
     setLoggingOut(true);
     await authApi.logout();
+    forgetModeChoice(); // the next sign-in starts in live mode again
     resetAnalytics();
     toast.success("Signed out successfully.");
     window.location.href = "/login";

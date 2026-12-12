@@ -5,7 +5,7 @@ import { Bell, AlertTriangle, X, Menu } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/utils/utils";
 import type { Environment } from "@/lib/types/common";
-import { useSwitchMode } from "@/lib/hooks/auth/useProfile";
+import { rememberModeChoice, useSwitchMode } from "@/lib/hooks/auth/useProfile";
 import { useIndividualKycStatus } from "@/lib/hooks/kyc/useKyc";
 
 // ── Pending actions panel ──────────────────────────────────────────────────
@@ -135,7 +135,10 @@ export default function Topbar({
                   role="radio"
                   aria-checked={selected}
                   disabled={selected || switchMode.isPending}
-                  onClick={() => switchMode.mutate(m.value)}
+                  onClick={() => {
+                    rememberModeChoice(); // keeps the dashboard from switching back to live
+                    switchMode.mutate(m.value);
+                  }}
                   className={cn(
                     "relative flex h-full items-center justify-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors duration-700 ease-in-out",
                     selected

@@ -23,9 +23,6 @@ function SoonBadge() {
  *
  * Palette is limited to #0A0A0A, #767676, #F5F5F5, #EEEEEE and white. The font
  * is inherited from the site (no font of its own).
- *
- * There are no product or about pages yet, so those links point at /#…
- * anchors; Pricing likewise until a pricing section exists.
  */
 
 type MenuItem = ProductLink;
@@ -40,7 +37,7 @@ const NAV: NavEntry[] = [
     items: PRODUCT_LINKS,
   },
   { kind: "link", label: "Developers", href: DOCS_URL, external: true },
-  { kind: "link", label: "Pricing", href: "/#pricing" },
+  { kind: "link", label: "Pricing", href: "/pricing" },
   { kind: "link", label: "About", href: "/about" },
 ];
 
