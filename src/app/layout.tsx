@@ -72,7 +72,10 @@ export default function RootLayout({
     // smooth` in globals.css is deliberate. It then disables smooth scrolling
     // for route transitions only, so navigation doesn't animate a scroll up
     // the outgoing page, while in-page anchor links keep gliding.
-    <html lang="en" data-scroll-behavior="smooth">
+    // suppressHydrationWarning: browser extensions (screen recorders, password
+    // managers, translators) stamp attributes on <html> before React loads.
+    // It only ignores attribute differences on this one element, not children.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="min-h-screen antialiased bg-background text-foreground">
         <QueryProvider>{children}</QueryProvider>
         <Toaster
