@@ -14,7 +14,7 @@ import {
   businessKeys,
   useMyBusiness,
 } from "@/lib/hooks/businesses/useBusinesses";
-import { useProfile } from "@/lib/hooks/auth/useProfile";
+import { forgetModeChoice, useProfile } from "@/lib/hooks/auth/useProfile";
 import {
   BUSINESS_TYPES,
   businessTypeLabel,
@@ -142,6 +142,7 @@ export default function WelcomePage() {
     try {
       await authApi.logout();
     } finally {
+      forgetModeChoice(); // the next sign-in starts in live mode again
       // Full reload so the proxy sees the cleared cookies.
       window.location.href = "/login";
     }

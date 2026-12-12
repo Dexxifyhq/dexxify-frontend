@@ -32,6 +32,38 @@ export function useProfile() {
   });
 }
 
+/*
+ * Live is the dashboard's default mode. The dashboard switches a test-mode
+ * session to live when you enter it, unless you picked a mode yourself during
+ * this visit (this browser tab): the mode toggles remember that choice here,
+ * and logging out forgets it. Stored per tab, so a new visit starts live.
+ */
+const MODE_CHOICE_KEY = "dexxify:mode-chosen";
+
+export function rememberModeChoice() {
+  try {
+    window.sessionStorage.setItem(MODE_CHOICE_KEY, "1");
+  } catch {
+    // Storage unavailable (private mode etc.): the default just applies again.
+  }
+}
+
+export function forgetModeChoice() {
+  try {
+    window.sessionStorage.removeItem(MODE_CHOICE_KEY);
+  } catch {
+    // Nothing to forget.
+  }
+}
+
+export function hasChosenMode() {
+  try {
+    return window.sessionStorage.getItem(MODE_CHOICE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 /** Maps the UI Environment type to the API mode value. */
 function toApiMode(env: Environment): "live" | "test" {
   return env === "live" ? "live" : "test";

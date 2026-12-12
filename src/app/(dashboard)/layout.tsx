@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Sidebar from "@/components/dashboard/layout/Sidebar";
 import Topbar from "@/components/dashboard/layout/Topbar";
-import { useProfile, useProfileDisplay } from "@/lib/hooks/auth/useProfile";
+import {
+  hasChosenMode,
+  useProfile,
+  useProfileDisplay,
+  useSwitchMode,
+} from "@/lib/hooks/auth/useProfile";
 import { useMyBusiness } from "@/lib/hooks/businesses/useBusinesses";
 import { AuthProvider } from "@/lib/context/AuthContext";
 import { RealtimeProvider } from "@/lib/context/RealtimeContext";
@@ -35,8 +40,19 @@ export default function DashboardLayout({
   const { data: profile, isLoading, isError } = useProfile();
   const { user } = useProfileDisplay();
 
-  // Live is the default; only an explicit "test" session shows test mode.
-  const environment = profile?.mode === "test" ? "test" : "live";
+  // Live is the default: entering the dashboard in a test-mode session
+  // switches it to live, unless the merchant chose test themselves during
+  // this visit (see hasChosenMode in useProfile). Tried once per page load.
+  const toLive = useSwitchMode();
+  const triedLive = useRef(false);
+  useEffect(() => {
+    if (profile?.mode !== "test" || triedLive.current || hasChosenMode()) return;
+    triedLive.current = true;
+    toLive.mutate("live");
+  }, [profile?.mode, toLive]);
+
+  // Shown as live while that switch is in flight, so test mode doesn't flash.
+  const environment = profile?.mode === "test" && !toLive.isPending ? "test" : "live";
 
   useEffect(() => {
     if (isError) router.replace("/login");
