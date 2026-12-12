@@ -189,7 +189,7 @@ export default function ProductPage({
                 aria-current={on ? "page" : undefined}
                 className={`relative flex shrink-0 items-center gap-3 whitespace-nowrap rounded-[15px] px-5 py-3 transition-[background-color,color,font-size,padding] duration-[400ms] ease-out lg:h-[68px] ${FOCUS} ${
                   on
-                    ? "z-[2] text-[17px] lg:w-[210px] lg:px-7 lg:text-[22px]"
+                    ? "z-[2] text-[17px] lg:min-w-[210px] lg:px-7 lg:text-[22px]"
                     : "z-0 text-[15px] text-[#0A0A0A] hover:text-[#767676] lg:px-1 lg:text-[16px]"
                 }`}
                 style={on ? { background: t.accent, color: t.onAccent } : undefined}

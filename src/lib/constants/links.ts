@@ -13,8 +13,7 @@ export type ProductLink =
 
 export const PRODUCT_LINKS: ProductLink[] = [
   { label: "Checkout", href: "/products?tab=checkout" },
-  // Payment links are covered on the Checkout page (its "Payment links" card).
-  { label: "Payment Links", href: "/products?tab=checkout" },
+  { label: "Payment Links", href: "/products?tab=payment-links" },
   { label: "Swap", href: "/products?tab=swap" },
   { label: "Payouts", href: "/products?tab=payouts" },
   { label: "Invoices", href: "/products?tab=invoices" },

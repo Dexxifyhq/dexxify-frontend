@@ -37,6 +37,7 @@ export type ProductContent = {
  */
 export const PRODUCT_TABS = [
   { slug: "checkout", label: "Checkout" },
+  { slug: "payment-links", label: "Payment Links" },
   { slug: "swap", label: "Swap" },
   { slug: "payouts", label: "Payouts" },
   { slug: "invoices", label: "Invoices" },
@@ -103,6 +104,76 @@ export const PRODUCTS: ProductContent[] = [
         { icon: "tag", title: "Metadata", text: "Attach your order ID or any data to a session." },
         { icon: "coins", title: "Currency", text: "Price in Naira and pick the crypto asset and network." },
         { icon: "redirect", title: "Redirects", text: "Send customers to your success or cancel page." },
+      ],
+    },
+  },
+
+  // Payment Links — checked against modules/payment-pages: a link has a
+  // title, description, amount and currency (USD or NGN in the dashboard)
+  // and a status (draft, active, inactive); the public page /p/:slug only
+  // works while active and takes the payer's name, email, asset and network;
+  // each payment creates a payment session tied to the link (listed per
+  // link) and finds or creates a customer; links are scoped to live/test
+  // mode; payment.* webhooks and the ledger credit apply as for any session.
+  // The endpoints are excluded from the public API docs, so the copy speaks
+  // of the dashboard, not the API.
+  {
+    slug: "payment-links",
+    tabLabel: "Payment Links",
+    meta: {
+      title: "Payment Links",
+      description: "Create a payment link, share it anywhere, and let customers pay you in crypto.",
+    },
+    hero: {
+      title: "Get paid in crypto with a link.",
+      text: "Create a payment link, share it anywhere, and let customers pay you in crypto.",
+      image: "/illustrations/hero/payment-links.svg",
+    },
+    api: {
+      title: "Get paid without writing code.",
+      text: "Create a payment link from your dashboard, share it, and see every payment made through it.",
+    },
+    features: [
+      {
+        title: "Shareable links",
+        text: "Give a link a title, description and amount, then share it in a chat, an email or your bio.",
+        image: I + "link.svg",
+      },
+      {
+        title: "Hosted payment page",
+        text: "Customers open the link, enter their name and email, and pick a crypto asset and network to pay with.",
+        image: I + "checkout.svg",
+      },
+      {
+        title: "Reusable",
+        text: "One link takes as many payments as you need, and you can see every payment made through it.",
+        image: I + "batch.svg",
+      },
+      {
+        title: "Customer records",
+        text: "Everyone who pays through a link is saved to your customers with their name and email.",
+        image: I + "invoices.svg",
+      },
+      {
+        title: "Settle to one balance",
+        text: "Payments through your links land in the same balance as the rest of your payments.",
+        image: I + "naira.svg",
+      },
+      {
+        title: "Webhooks",
+        text: "Get notified when a payment through your link completes.",
+        image: I + "webhooks.svg",
+      },
+    ],
+    rules: {
+      title: "Your links, your rules.",
+      text: "Set the amount and currency, edit a link whenever you need to, and switch it off when you're done.",
+      image: I + "controls.svg",
+      tiles: [
+        { icon: "coins", title: "Amount", text: "Set the amount in USD or Naira." },
+        { icon: "doc", title: "Status", text: "Keep a link as a draft, or turn it on and off." },
+        { icon: "users", title: "Customers", text: "Payers are saved to your customers." },
+        { icon: "shield", title: "Test mode", text: "Try links in test mode before going live." },
       ],
     },
   },
