@@ -16,11 +16,10 @@ import {
  *
  * - metadataBase makes every relative URL (canonical, og:image, icons) absolute.
  *   Without it Open Graph images resolve to localhost and social cards break.
- * - Icons and the social card come from the file conventions in this folder —
- *   icon.png, apple-icon.png, favicon.ico, opengraph-image.png and
- *   twitter-image.png — which Next emits as <link>/<meta> tags automatically.
+ * - The icon is favicon.ico in this folder, which Next links automatically.
+ *   The share card image is public/share-image.png.
  * - Pages inherit the default title; the template names any page that sets
- *   its own title as "<page> — Dexxify".
+ *   its own title as "<page> - Dexxify".
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,18 +43,16 @@ export const metadata: Metadata = {
   // No canonical here: set in a root layout it would apply to every page and
   // tell Google /login and /register duplicate the homepage. The homepage
   // declares its own in (marketing)/page.tsx.
+  // No title or description in openGraph or twitter: Next then fills them from
+  // each page's own, so a shared link names the page it opens. A page that
+  // declares its own openGraph replaces this block, image included.
   openGraph: {
     type: "website",
-    siteName:  SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
     locale: "en_NG",
+    images: [{ url: "/share-image.png", width: 1200, height: 630, alt: SITE_NAME }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-  },
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,

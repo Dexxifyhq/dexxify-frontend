@@ -13,24 +13,13 @@ import { DOCS_URL } from "@/lib/constants/links";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
-  SITE_TITLE,
   SITE_URL,
 } from "@/lib/constants/site";
 
-// The homepage is the canonical page for the brand. openGraph is restated in
-// full on purpose: Next.js replaces a nested metadata object rather than
-// merging it, so setting only `url` here would drop the layout's title,
-// description and site name from the homepage's share card.
+// The homepage is the canonical page for the brand. Its title, description and
+// share card come from the root layout.
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    locale: "en_NG",
-  },
 };
 
 /**
