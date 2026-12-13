@@ -37,7 +37,8 @@ export const metadata: Metadata = {
  * Structured data (schema.org). Organization tells Google the brand's name,
  * site and logo — the logo it may show beside results — and WebSite names the
  * site for the search result header. The logo points at the square icon, as
- * Google requires a crawlable image of at least 112×112.
+ * Google requires a crawlable image of at least 112×112. The legal name and
+ * contact emails match the footer.
  *
  * No sameAs social profiles: add them once the accounts exist, as they help
  * Google tie the brand together.
@@ -47,9 +48,15 @@ const STRUCTURED_DATA = [
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
+    legalName: "Dexxify Ltd",
     url: SITE_URL,
-    logo: `${SITE_URL}/icon.png`,
+    logo: `${SITE_URL}/dexxify-icon.png`,
     description: SITE_DESCRIPTION,
+    email: "hello@dexxify.com",
+    contactPoint: [
+      { "@type": "ContactPoint", contactType: "customer support", email: "support@dexxify.com" },
+      { "@type": "ContactPoint", contactType: "compliance", email: "compliance@dexxify.com" },
+    ],
   },
   {
     "@context": "https://schema.org",

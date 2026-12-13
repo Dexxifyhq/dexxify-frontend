@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { CardRowArrows, CardRowScrollBar } from "@/components/ui/CardRowControls";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -13,8 +14,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *
  * Each card: description at the top, an isometric illustration bleeding off
  * the bottom, and a tab label that overhangs the card by 10px on each side.
- * The row is wider than most screens, so it scrolls sideways (as on the
- * reference). Sits directly under the hero, before the asset marquee.
+ * The row is wider than most screens, so it scrolls sideways, with arrow
+ * buttons on desktop and a small scroll bar on phones. The cards are not
+ * links. Sits directly under the hero, before the asset marquee.
  *
  * On scroll into view the cards slide in from the right, once, on every
  * screen size. Nothing animates under reduced motion.
@@ -25,7 +27,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 type Product = {
   title: string;
   description: string;
-  href: string;
   image: string;
   bg: string;
   fg: string;
@@ -41,7 +42,6 @@ const PRODUCTS: Product[] = [
     title: "Crypto Checkout",
     description:
       "Accept crypto payments with branded checkout pages or payment links created straight from the API.",
-    href: "#",
     image: "/illustrations/checkout.svg",
     bg: "#EDEDED",
     fg: "#0A0A0A",
@@ -51,7 +51,6 @@ const PRODUCTS: Product[] = [
   {
     title: "Invoices",
     description: "Create, send and track invoices your customers pay in crypto.",
-    href: "#",
     image: "/illustrations/invoices.svg",
     bg: "#DCDCDC",
     fg: "#0A0A0A",
@@ -62,7 +61,6 @@ const PRODUCTS: Product[] = [
     title: "QR Payments",
     description:
       "Every payment session comes with a QR code of its payment link, so customers can scan and pay at the counter.",
-    href: "#",
     image: "/illustrations/swap.svg",
     bg: "#0A0A0A",
     fg: "#FFFFFF",
@@ -73,7 +71,6 @@ const PRODUCTS: Product[] = [
     title: "Built-in KYC and compliance",
     description:
       "Verify individuals with BVN, NIN or vNIN, and businesses with their CAC registration.",
-    href: "#",
     image: "/illustrations/kyc.svg",
     bg: "#F5F5F5",
     fg: "#0A0A0A",
@@ -84,7 +81,6 @@ const PRODUCTS: Product[] = [
     title: "Payouts",
     description:
       "Send stablecoin and fiat payouts, to wallets or bank accounts, in a single API call.",
-    href: "#",
     image: "/illustrations/payouts.svg",
     bg: "#262626",
     fg: "#FFFFFF",
@@ -93,11 +89,10 @@ const PRODUCTS: Product[] = [
   },
 ];
 
-function ProductCard({ title, description, href, image, bg, fg, tabBg, tabFg }: Product) {
+function ProductCard({ title, description, image, bg, fg, tabBg, tabFg }: Product) {
   return (
-    <a
-      href={href}
-      className="group relative block h-[480px] w-[272px] shrink-0 rounded-2xl transition-transform duration-300 motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+    <article
+      className="relative h-[480px] w-[272px] rounded-2xl"
       style={{ background: bg, color: fg }}
     >
       <div className="relative h-full overflow-hidden rounded-2xl">
@@ -106,7 +101,7 @@ function ProductCard({ title, description, href, image, bg, fg, tabBg, tabFg }: 
         </p>
         {/* Bleeds off the left, right and bottom edges; clipped by the
             card's rounded corners. */}
-        <div className="absolute inset-x-0 bottom-0 h-[300px] transition-transform duration-500 motion-safe:group-hover:scale-[1.03]">
+        <div className="absolute inset-x-0 bottom-0 h-[300px]">
           <Image
             src={image}
             alt=""
@@ -129,7 +124,7 @@ function ProductCard({ title, description, href, image, bg, fg, tabBg, tabFg }: 
       >
         {title}
       </h3>
-    </a>
+    </article>
   );
 }
 
@@ -176,24 +171,30 @@ export default function Infrastructure() {
   );
 
   return (
-    // No top padding: the cards sit directly under the hero's brick band.
+    // No top padding: the section sits directly under the hero's brick band.
     // overflow-x-clip (not hidden) keeps off-screen cards from adding a page
     // scrollbar without clipping anything vertically.
-    <section aria-label="Products" className="relative overflow-x-clip sm:pb-10">
+    <section aria-label="Products" className="relative overflow-x-clip pb-6 sm:pb-10">
+      <div className="mx-auto max-w-[1200px] px-6 lg:pb-5 lg:pt-8">
+        <CardRowArrows trackRef={rowRef} label="products" />
+      </div>
+
       {/* Sideways-scrolling row. Side padding lines the first card up with
           the page's 1200px content column (24px gutter) plus 10px so the
-          tabs' overhang isn't clipped. pt/pb leave room for the hover lift.
-          The smooth-scroll library leaves horizontal gestures here to the
-          browser. */}
+          tabs' overhang isn't clipped. Focusable so keyboard users can
+          scroll it with the arrow keys. The smooth-scroll library leaves
+          horizontal gestures here to the browser. */}
       <div
         ref={rowRef}
+        role="region"
+        aria-label="Product cards"
+        tabIndex={0}
         data-lenis-prevent-horizontal
-        className="flex gap-9 overflow-x-auto px-[max(34px,calc((100%_-_1200px)/2_+_34px))] pb-4 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-9 overflow-x-auto px-[max(34px,calc((100%_-_1200px)/2_+_34px))] pb-4 pt-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0A0A0A] [&::-webkit-scrollbar]:hidden"
       >
         {PRODUCTS.map((p, i) => (
-          // GSAP moves this wrapper, not the card: the card's CSS transition
-          // (for the hover lift) would otherwise smear every animation frame.
-          // Earlier cards sit on top while they overlap mid-flight.
+          // GSAP moves this wrapper. Earlier cards sit on top while they
+          // overlap mid-flight.
           <div
             key={p.title}
             data-product-card
@@ -204,6 +205,8 @@ export default function Infrastructure() {
           </div>
         ))}
       </div>
+
+      <CardRowScrollBar trackRef={rowRef} />
     </section>
   );
 }

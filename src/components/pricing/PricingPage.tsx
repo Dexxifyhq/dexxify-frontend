@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Check, ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { CardRowArrows, CardRowScrollBar } from "@/components/ui/CardRowControls";
 import { CALC_PRESETS, CALCULATOR, PRICING, type CalcMode } from "@/lib/content/pricing";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -45,9 +46,6 @@ const CARD = [
   { bg: "#DCDCDC", fg: INK, sub: "#4A4A4A", tab: "#FFFFFF", tabFg: INK },
   { bg: "#161616", fg: "#FFFFFF", sub: "#A3A3A3", tab: "#E5E5E5", tabFg: INK },
 ];
-
-// Card width plus the gap: one arrow click scrolls one card.
-const CARD_STEP = 290 + 24;
 
 /* ── Formatting ─────────────────────────────────────────────────────────── */
 
@@ -298,43 +296,12 @@ function Hero() {
 
 function Prices() {
   const track = useRef<HTMLDivElement>(null);
-  const thumb = useRef<HTMLSpanElement>(null);
-  const go = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * CARD_STEP, behavior: "smooth" });
-
-  // Phones: a small scroll bar under the cards. Its thumb is as wide as the
-  // share of cards in view and moves with the row. Set directly on the
-  // element, so scrolling doesn't re-render the cards.
-  const syncThumb = () => {
-    const t = track.current;
-    const b = thumb.current;
-    if (!t || !b) return;
-    const visible = t.clientWidth / t.scrollWidth;
-    const max = t.scrollWidth - t.clientWidth;
-    const progress = max > 0 ? t.scrollLeft / max : 0;
-    b.style.width = `${visible * 100}%`;
-    b.style.transform = `translateX(${progress * ((1 - visible) / visible) * 100}%)`;
-  };
-  useEffect(() => {
-    syncThumb();
-    window.addEventListener("resize", syncThumb);
-    return () => window.removeEventListener("resize", syncThumb);
-  }, []);
 
   return (
     <section aria-label="Fees" className="mt-16 overflow-x-clip lg:mt-28">
       {/* Arrows (desktop), right-aligned with the page's 1180px column. */}
-      <div className="mx-auto hidden max-w-[1180px] justify-end gap-[10px] px-6 pb-6 lg:flex xl:px-0">
-        {([-1, 1] as const).map((dir) => (
-          <button
-            key={dir}
-            type="button"
-            onClick={() => go(dir)}
-            aria-label={dir < 0 ? "Previous fees" : "Next fees"}
-            className={`grid h-12 w-12 place-items-center rounded-xl bg-[#F2F2F2] text-[#0A0A0A] transition-colors hover:bg-[#E5E5E5] ${FOCUS}`}
-          >
-            {dir < 0 ? <ChevronLeft size={18} aria-hidden="true" /> : <ChevronRight size={18} aria-hidden="true" />}
-          </button>
-        ))}
+      <div className="mx-auto max-w-[1180px] px-6 lg:pb-6 xl:px-0">
+        <CardRowArrows trackRef={track} label="fees" />
       </div>
 
       {/* The first card lines up with the column and the rest run off the
@@ -343,7 +310,6 @@ function Prices() {
           the browser. */}
       <div
         ref={track}
-        onScroll={syncThumb}
         data-price-track
         data-lenis-prevent-horizontal
         className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-[34px] pb-4 pt-2 [scroll-padding-left:34px] [scrollbar-width:none] xl:px-[max(34px,calc((100%_-_1180px)/2_+_10px))] xl:[scroll-padding-left:max(34px,calc((100%_-_1180px)/2_+_10px))] [&::-webkit-scrollbar]:hidden"
@@ -417,9 +383,7 @@ function Prices() {
       </div>
 
       {/* Phones: scroll bar instead of arrows. */}
-      <div aria-hidden="true" className="mx-auto mt-6 h-[3px] w-[120px] overflow-hidden rounded-full bg-[#E5E5E5] lg:hidden">
-        <span ref={thumb} className="block h-full rounded-full bg-[#0A0A0A]" style={{ width: "33%" }} />
-      </div>
+      <CardRowScrollBar trackRef={track} />
     </section>
   );
 }
