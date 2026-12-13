@@ -15,7 +15,11 @@ export type TileIcon = "clock" | "tag" | "coins" | "redirect" | "shield" | "bell
 export type ProductContent = {
   slug: string;
   tabLabel: string;
-  /** Page title and description for search and sharing. */
+  /**
+   * Page title and description for search results. The title says what the
+   * product does, not just its name; " - Dexxify" is added after it, so keep
+   * it under about 50 characters or Google cuts it off.
+   */
   meta: { title: string; description: string };
   hero: { title: string; text: string; image: string };
   api: { title: string; text: string };
@@ -50,7 +54,7 @@ export const PRODUCTS: ProductContent[] = [
     slug: "checkout",
     tabLabel: "Checkout",
     meta: {
-      title: "Checkout",
+      title: "Crypto checkout for Nigerian businesses",
       description:
         "Accept crypto payments with branded checkout pages or payment links created straight from the API.",
     },
@@ -121,7 +125,7 @@ export const PRODUCTS: ProductContent[] = [
     slug: "payment-links",
     tabLabel: "Payment Links",
     meta: {
-      title: "Payment Links",
+      title: "Crypto payment links for Nigerian businesses",
       description: "Create a payment link, share it anywhere, and let customers pay you in crypto.",
     },
     hero: {
@@ -187,7 +191,7 @@ export const PRODUCTS: ProductContent[] = [
     slug: "swap",
     tabLabel: "Swap",
     meta: {
-      title: "Swap",
+      title: "Swap USDT, USDC and other crypto to Naira",
       description: "Convert between crypto and Naira at a rate that's locked when you ask for a quote.",
     },
     hero: {
@@ -254,7 +258,7 @@ export const PRODUCTS: ProductContent[] = [
     slug: "payouts",
     tabLabel: "Payouts",
     meta: {
-      title: "Payouts",
+      title: "Crypto to Naira payouts to Nigerian banks",
       description: "Settle crypto to Nigerian bank accounts, or pay out to wallets in stablecoins.",
     },
     hero: {
@@ -321,7 +325,7 @@ export const PRODUCTS: ProductContent[] = [
     slug: "invoices",
     tabLabel: "Invoices",
     meta: {
-      title: "Invoices",
+      title: "Crypto invoices for Nigerian businesses",
       description: "Create, send and track invoices your customers pay in crypto.",
     },
     hero: {
