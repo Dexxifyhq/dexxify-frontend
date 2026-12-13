@@ -1,17 +1,9 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { AuthCodePanel } from "@/components/ui/auth";
 import { AuthBands } from "@/components/ui/auth-bands";
 import SiteAnalytics from "@/components/analytics/SiteAnalytics";
-
-export const metadata: Metadata = {
-  title: {
-    template: "%s — Dexxify",
-    default: "Dexxify",
-  },
-};
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
