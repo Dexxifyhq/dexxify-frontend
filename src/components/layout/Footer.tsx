@@ -16,6 +16,7 @@ const COLUMNS: { title: string; links: ProductLink[] }[] = [
     title: "Company",
     links: [
       { label: "About us", href: "/about" },
+      { label: "Pricing", href: "/pricing" },
       { label: "Blog", href: "#" },
     ],
   },
@@ -41,8 +42,8 @@ const COLUMNS: { title: string; links: ProductLink[] }[] = [
  * Footer — Anchor-style, black. A centred call-to-action band, four link
  * columns, the logo and tagline, then the copyright.
  *
- * The CTA copy is new: the heading came with the design brief, the paragraph
- * is the hero's subtext. The button goes where the hero's Get started does.
+ * The CTA paragraph is about getting started, so it doesn't repeat the hero's
+ * subtext. The button goes where the hero's Get started does.
  */
 export default function Footer() {
   return (
@@ -55,8 +56,8 @@ export default function Footer() {
           Start building with Dexxify
         </h2>
         <p className="mt-4 max-w-[280px] text-[14px] leading-[1.7] text-[#A3A3A3] lg:max-w-[440px]">
-          Dexxify gives businesses everything they need to accept crypto from
-          customers anywhere, swap it at the live rate and pay out to any bank.
+          Create an account, try your integration with test keys, then switch
+          to live when you&apos;re ready to take payments.
         </p>
         <a
           href="/register"
