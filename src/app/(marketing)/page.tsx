@@ -50,7 +50,7 @@ const STRUCTURED_DATA = [
     name: SITE_NAME,
     legalName: "Dexxify Ltd",
     url: SITE_URL,
-    logo: `${SITE_URL}/icon.png`,
+    logo: `${SITE_URL}/dexxify-icon.png`,
     description: SITE_DESCRIPTION,
     email: "hello@dexxify.com",
     contactPoint: [
