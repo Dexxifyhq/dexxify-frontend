@@ -23,10 +23,9 @@ const COLUMNS: { title: string; links: ProductLink[] }[] = [
   {
     title: "Legal",
     links: [
-      // Point these at /privacy, /terms and /aml once those pages ship.
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Use", href: "#" },
-      { label: "AML Policy", href: "#" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Use", href: "/terms" },
+      { label: "AML Policy", href: "/aml" },
     ],
   },
   {
